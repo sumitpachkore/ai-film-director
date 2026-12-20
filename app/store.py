@@ -101,6 +101,10 @@ def public(p: dict, full: bool = True) -> dict:
     d["shot_count"] = sum(len(x["shots"]) for x in p["plan"])
     d["locked"] = sum(1 for x in p["plan"] if x.get("locked"))
     d["expires"] = p["updated"] + TTL_DAYS * 86400
+    # Stripboard colours for each scene, for the small board in the production list.
+    scenes = p["script"]["scenes"]
+    d["strips"] = [f"{'ext' if sc['int_ext'].startswith('EXT') else 'int'}-{'night' if t in ('NIGHT', 'EVENING', 'DUSK') else 'day'}"
+                   for sc, t in zip(scenes, story_time(scenes))]
     if full:
         der = derive(p)
         d.update({k: p[k] for k in ("script", "bible", "plan", "style", "notes", "history")})

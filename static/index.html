@@ -3,21 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Turn a screenplay into a production plan: scene breakdown, a production bible, a shot list, and image and video prompts that keep characters consistent.">
+  <meta name="description" content="Screenplay breakdown, production bible, storyboard and shot prompts.">
   <meta name="theme-color" content="#1D1F24">
-  <title>AI Film Director: from screenplay to shot list</title>
+  <title>AI Film Director</title>
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
+<body class="is-home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
-    <a class="brand" href="#/">
+    <a class="brand" href="#/" aria-label="AI Film Director, all productions">
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="3" y="12" width="26" height="16" rx="2" fill="#1D1F24"/>
-        <path d="M3 8.5 27.6 3.3l1 4.6L4 13.1z" fill="#1D1F24"/>
-        <path d="m8 7.4 3.2 4.4M14 6.1l3.2 4.4M20 4.9l3.2 4.4" stroke="#fff" stroke-width="2.2"/>
-        <path d="M8 18h16M8 22.5h10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="3" y="12" width="26" height="16" rx="2" fill="currentColor"/>
+        <path d="M3 8.5 27.6 3.3l1 4.6L4 13.1z" fill="currentColor"/>
+        <path class="mark-cut" d="m8 7.4 3.2 4.4M14 6.1l3.2 4.4M20 4.9l3.2 4.4" stroke-width="2.2"/>
       </svg>
       <span>AI Film Director</span>
     </a>
@@ -28,60 +27,43 @@
     </div>
     <div class="bar-actions">
       <div id="export-wrap" class="menu-wrap" hidden>
-        <button type="button" id="export-btn" class="btn" aria-haspopup="true" aria-expanded="false">Export</button>
+        <button type="button" id="export-btn" class="btn on-dark" aria-haspopup="true" aria-expanded="false">Export</button>
         <div id="export-menu" class="menu" hidden>
-          <a id="ex-pack" target="_blank" rel="noopener">Production pack<small>Printable page: stripboard, bible, every shot and prompt</small></a>
-          <a id="ex-csv">Shot list<small>CSV for a spreadsheet, with prompts</small></a>
-          <a id="ex-json">Everything as JSON<small>For other tools</small></a>
+          <a id="ex-pack" target="_blank" rel="noopener">Production pack<small>Printable: stripboard, bible, shots and prompts</small></a>
+          <a id="ex-csv">Shot list<small>CSV for a spreadsheet</small></a>
+          <a id="ex-json">JSON<small>Everything, for other tools</small></a>
         </div>
       </div>
-      <a class="btn" href="#/">Your scripts</a>
+      <a id="all-link" class="btn on-dark" href="#/" hidden>All productions</a>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <!-- Home -->
-    <section id="home" class="home" hidden>
-      <div class="home-intro">
-        <h1>Turn a screenplay into a shot-by-shot production plan</h1>
-        <p>Scenes, cast and locations are read from your script. You get a production bible, a shot list for every scene, and image and video prompts that describe each character the same way every time.</p>
-      </div>
-      <div class="home-grid">
-        <form id="paste-form" class="card start">
-          <h2>Start with your script</h2>
-          <label class="drop" id="drop">
-            <input id="file" type="file" accept=".pdf,.fountain,.txt,.fdx,text/plain,application/pdf">
-            <strong>Upload a script</strong>
-            <span>PDF, Final Draft (.fdx), Fountain or plain text, up to 5 MB</span>
-          </label>
-          <div class="or"><span>or paste it</span></div>
+    <section id="home" class="home">
+      <h1>New production</h1>
+      <form id="start" class="slate" autocomplete="off">
+        <div class="clapper" aria-hidden="true"><span class="stick"></span><span class="base"></span></div>
+        <label class="drop" id="drop">
+          <input id="file" type="file" accept=".pdf,.fountain,.txt,.fdx,text/plain,application/pdf">
+          <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h14l10 10v26H14z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 6v10h10M19 25h14M19 31h14M19 37h8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+          <strong>Drop your screenplay here</strong>
+          <span>or <span class="fake-link">choose a file</span>. PDF, Final Draft, Fountain or plain text.</span>
+        </label>
+        <details id="paste-wrap" class="paste-wrap">
+          <summary>Paste the script instead</summary>
           <label class="sr" for="paste">Screenplay text</label>
           <textarea id="paste" class="paste" spellcheck="false" placeholder="INT. KITCHEN - NIGHT&#10;&#10;Rain on the window. ASHA (30) stirs a pot.&#10;&#10;ASHA&#10;You're late."></textarea>
-          <div class="start-actions">
-            <button type="submit" class="btn primary" id="paste-go" disabled>Break it down</button>
-            <button type="button" class="link-btn" id="sample">Try the sample script</button>
-          </div>
-          <p id="start-msg" class="msg" role="status" aria-live="polite"></p>
-        </form>
-        <div class="card how">
-          <h2>What you get</h2>
-          <ul>
-            <li><strong>Stripboard.</strong> Every scene as a strip, coloured interior or exterior, day or night, with its cast and length in eighths of a page.</li>
-            <li><strong>Production bible.</strong> One description per character, location and prop. Edit it once and every prompt follows.</li>
-            <li><strong>Shot list.</strong> Size, angle, movement and length for each shot, all editable.</li>
-            <li><strong>Prompts.</strong> Image and video prompts for each shot, ready to copy into your generator.</li>
-            <li><strong>Continuity notes.</strong> Costumes that change colour on the same day, night light in a day scene, people in shots who aren't in the scene.</li>
-          </ul>
-        </div>
-      </div>
-      <section id="recent" class="recent" hidden>
-        <h2>Your scripts</h2>
+          <button type="submit" class="btn primary" id="paste-go" disabled>Break it down</button>
+        </details>
+        <p id="start-msg" class="msg" role="status" aria-live="polite"></p>
+        <p class="slate-foot">No script to hand? <button type="button" class="link-btn" id="sample">Open the sample script</button></p>
+      </form>
+
+      <section id="recent" class="recent" hidden aria-labelledby="recent-h">
+        <h2 id="recent-h">Your productions</h2>
         <ul id="recent-list" class="recent-list"></ul>
       </section>
-      <div id="working" class="working" hidden role="status" aria-live="polite">
-        <div class="clap" aria-hidden="true"><span></span></div>
-        <p id="working-text">Reading the script…</p>
-      </div>
     </section>
 
     <!-- Project -->
@@ -91,6 +73,7 @@
           <h2>Stripboard</h2>
           <span id="board-meta"></span>
         </div>
+        <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
         <ol id="strips" class="strips"></ol>
         <p class="legend">
           <span><i class="sw int-day"></i>Int day</span><span><i class="sw ext-day"></i>Ext day</span>
@@ -99,19 +82,25 @@
       </nav>
 
       <div class="work">
-        <div class="tabs" role="tablist" aria-label="Project">
+        <div class="tabs" role="tablist" aria-label="Production">
           <a role="tab" data-tab="scene">Scene</a>
           <a role="tab" data-tab="bible">Bible</a>
           <a role="tab" data-tab="continuity">Continuity <span id="issue-count" class="count"></span></a>
-          <a role="tab" data-tab="look">Look</a>
+          <a role="tab" data-tab="settings">Settings</a>
         </div>
         <div id="notes"></div>
 
         <!-- Scene -->
         <div id="view-scene" class="view" hidden>
           <div class="scene-head">
-            <div>
-              <p id="s-slug" class="slugline"></p>
+            <div class="scene-nav">
+              <a id="prev-scene" class="nav-btn" aria-label="Previous scene">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+              <a id="next-scene" class="nav-btn" aria-label="Next scene">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+            </div>
+            <div class="scene-title">
+              <h1 id="s-slug" class="slugline"></h1>
               <p id="s-meta" class="s-meta"></p>
             </div>
             <div class="scene-actions">
@@ -120,56 +109,47 @@
             </div>
           </div>
           <div id="s-issues"></div>
-          <div class="scene-grid">
-            <article class="page" aria-label="Script page">
+          <form id="scene-form" class="scene-grid" autocomplete="off">
+            <article class="page" aria-label="Script">
               <div id="s-page" class="script"></div>
             </article>
-            <form id="scene-form" class="shots-col" autocomplete="off">
-              <div class="row two">
-                <label>Summary<input id="s-summary" name="summary" maxlength="300"></label>
-                <label>Mood<input id="s-mood" name="mood" maxlength="60"></label>
-              </div>
-              <fieldset id="s-wardrobe" class="wardrobe">
-                <legend>Wardrobe in this scene</legend>
-                <div id="s-wardrobe-rows"></div>
-              </fieldset>
+            <div class="board-col">
+              <details id="scene-notes" class="scene-notes">
+                <summary><span class="sn-label">Scene notes</span><span id="sn-preview" class="sn-preview"></span></summary>
+                <div class="sn-body">
+                  <label>Summary<input id="s-summary" name="summary" maxlength="300"></label>
+                  <label>Mood<input id="s-mood" name="mood" maxlength="60"></label>
+                  <div id="s-wardrobe"></div>
+                </div>
+              </details>
               <div class="shots-head">
-                <h3>Shots</h3>
+                <h2>Storyboard</h2>
                 <span id="s-runtime" class="muted"></span>
+                <button type="button" id="add-shot" class="btn small">Add shot</button>
               </div>
               <ol id="shots" class="shots"></ol>
-              <button type="button" id="add-shot" class="btn ghost">Add a shot</button>
-              <div class="save-bar">
-                <span id="s-msg" class="msg" role="status" aria-live="polite"></span>
-                <button type="submit" id="s-save" class="btn primary" disabled>Save scene</button>
-              </div>
-            </form>
-          </div>
+            </div>
+          </form>
         </div>
 
         <!-- Bible -->
         <div id="view-bible" class="view" hidden>
-          <p class="lead">One description per character, location and prop. Every prompt quotes these word for word, so change one here and every shot that uses it changes with it.</p>
-          <h2 class="section">Characters</h2>
+          <h2 class="section">Characters <span id="n-characters" class="n"></span></h2>
           <div id="b-characters" class="cards"></div>
-          <h2 class="section">Locations</h2>
+          <h2 class="section">Locations <span id="n-locations" class="n"></span></h2>
           <div id="b-locations" class="cards"></div>
-          <h2 class="section">Props</h2>
+          <h2 class="section">Props <span id="n-props" class="n"></span></h2>
           <div id="b-props" class="cards"></div>
-          <form id="add-prop" class="card add-prop" autocomplete="off">
-            <h3>Add a prop</h3>
-            <div class="row two">
-              <label>Name<input name="name" maxlength="60" required></label>
-              <label>Scenes<input name="scenes" placeholder="For example 2, 3" inputmode="numeric"></label>
-            </div>
-            <label>Description<input name="description" maxlength="300"></label>
+          <form id="add-prop" class="add-prop" autocomplete="off">
+            <label>New prop<input name="name" maxlength="60" required placeholder="Name"></label>
+            <label>Scenes<input name="scenes" placeholder="2, 3" inputmode="numeric"></label>
+            <label class="grow">Description<input name="description" maxlength="300" placeholder="What it looks like"></label>
             <button type="submit" class="btn">Add prop</button>
           </form>
         </div>
 
         <!-- Continuity -->
         <div id="view-continuity" class="view" hidden>
-          <p class="lead">Fixed checks on the script, the bible and the shots. Mark a note as intended if the change is on purpose.</p>
           <div id="c-open"></div>
           <details id="c-done-wrap" class="done-wrap" hidden>
             <summary id="c-done-sum"></summary>
@@ -177,30 +157,49 @@
           </details>
         </div>
 
-        <!-- Look -->
-        <div id="view-look" class="view" hidden>
-          <form id="look-form" class="card look" autocomplete="off">
-            <label>Script title<input id="l-title" maxlength="120"></label>
-            <label>Look of the film<textarea id="l-look" rows="3" maxlength="300"></textarea>
-              <small>Added to every prompt. For example: “cinematic still, 35mm film, natural colour, shallow depth of field”.</small></label>
-            <label>Aspect ratio<select id="l-aspect"></select></label>
-            <div class="save-bar"><span id="l-msg" class="msg" role="status" aria-live="polite"></span><button type="submit" class="btn primary">Save look</button></div>
+        <!-- Settings -->
+        <div id="view-settings" class="view" hidden>
+          <form id="look-form" class="panel" autocomplete="off">
+            <label>Title<input id="l-title" maxlength="120"></label>
+            <div class="field">
+              <span class="field-label" id="look-label">Look</span>
+              <div class="presets" id="presets" role="group" aria-labelledby="look-label"></div>
+              <textarea id="l-look" rows="2" maxlength="300" aria-labelledby="look-label"></textarea>
+            </div>
+            <fieldset class="field">
+              <legend class="field-label">Frame</legend>
+              <div id="l-aspects" class="aspects"></div>
+            </fieldset>
+            <div class="panel-foot"><span id="l-msg" class="msg" role="status" aria-live="polite"></span><button type="submit" class="btn primary">Save settings</button></div>
           </form>
-          <div class="card danger-zone">
-            <h3>Start the breakdown again</h3>
-            <p>Reads the script again and replaces the bible and every shot, except in locked scenes. Your edits elsewhere are lost.</p>
-            <button type="button" id="rebuild" class="btn">Break it down again</button>
-            <h3>Delete this script</h3>
-            <p>Removes the project and everything in it from the server.</p>
-            <button type="button" id="delete" class="btn danger">Delete script</button>
+          <div class="panel danger-zone">
+            <div class="dz-row">
+              <div><h3>Break it down again</h3><p>Replaces the bible and every shot, except in approved scenes.</p></div>
+              <button type="button" id="rebuild" class="btn">Break it down again</button>
+            </div>
+            <div class="dz-row">
+              <div><h3>Delete production</h3><p>Removes it from the server for good.</p></div>
+              <button type="button" id="delete" class="btn danger">Delete</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+    <div id="working" class="working" hidden role="status" aria-live="polite">
+      <div class="clap" aria-hidden="true"><span></span></div>
+      <p id="working-text">Reading the script…</p>
+    </div>
   </main>
 
+  <div id="savebar" class="savebar" hidden>
+    <span id="savebar-text">Unsaved changes</span>
+    <button type="button" id="discard" class="btn on-dark">Discard</button>
+    <button type="button" id="save" class="btn light">Save scene</button>
+  </div>
+
   <footer class="foot">
-    <span id="ttl-note">Scripts are deleted 7 days after your last change.</span>
+    <span id="ttl-note">Productions are deleted 7 days after your last change.</span>
     <button type="button" id="privacy-open" class="link-btn">Privacy</button>
   </footer>
 
@@ -214,14 +213,29 @@
     </form>
   </dialog>
 
+  <dialog id="prompt-dialog" class="wide" aria-labelledby="pd-title">
+    <form method="dialog">
+      <h2 id="pd-title"></h2>
+      <div class="pd-block">
+        <div class="pd-head"><h3>Image prompt</h3><span id="pd-custom" class="custom-tag" hidden>Your own</span><button type="button" class="btn small" data-copy="image">Copy</button></div>
+        <p id="pd-image" class="prompt-text"></p>
+      </div>
+      <div class="pd-block">
+        <div class="pd-head"><h3>Video prompt</h3><button type="button" class="btn small" data-copy="video">Copy</button></div>
+        <p id="pd-video" class="prompt-text"></p>
+      </div>
+      <div class="dialog-actions"><button type="button" id="pd-own" class="link-btn">Write my own image prompt</button><button value="ok" class="btn primary">Close</button></div>
+    </form>
+  </dialog>
+
   <dialog id="privacy" aria-labelledby="privacy-title">
     <form method="dialog">
       <h2 id="privacy-title">What happens to your script</h2>
       <ul class="privacy-list">
-        <li>Your script is kept on this server while you work on it, and deleted <span class="ttl">7 days</span> after your last change. You can delete it sooner from the Look tab.</li>
-        <li id="privacy-ai">To write the breakdown, the script's text is sent to Google's Gemini service, which returns descriptions and shots.</li>
-        <li>Only this browser can see your scripts. If you clear this browser's data, the list starts empty.</li>
-        <li>Prompts are only text. Nothing is sent to an image or video generator unless you copy a prompt there yourself.</li>
+        <li>Your script is kept on this server while you work on it, and deleted <span class="ttl">7 days</span> after your last change. You can delete it sooner in Settings.</li>
+        <li id="privacy-ai">To write the breakdown, the script's text is sent to Google's Gemini service.</li>
+        <li>Only this browser can see your productions. Clearing this browser's data empties the list.</li>
+        <li>Nothing is sent to an image or video generator unless you copy a prompt there yourself.</li>
       </ul>
       <div class="dialog-actions"><button value="ok" class="btn primary">Close</button></div>
     </form>

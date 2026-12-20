@@ -27,7 +27,7 @@ script (PDF, .fdx, Fountain, text)
        → without a key, or if the model fails: a simpler breakdown from fixed rules
   → prompts (fixed code): bible descriptions quoted word for word + shot + location + time-of-day light + the film's look
   → continuity checks (fixed rules)
-  → you review, edit and lock each scene
+  → you review, edit and approve each scene (approved scenes are kept when you break the script down again)
   → exports
 ```
 
@@ -135,7 +135,7 @@ app/
   breakdown.py    bible and shot plan: AI with grounding, or fixed rules
   prompts.py      image and video prompts from the bible
   continuity.py   continuity checks
-  store.py        SQLite projects per browser workspace, edits, locks, expiry
+  store.py        SQLite projects per browser workspace, edits, approvals, expiry
   export.py       production pack (HTML), shot list (CSV), JSON
   main.py         FastAPI routes and security headers
   llm.py          Gemini or OpenAI-compatible calls; keys only from the environment

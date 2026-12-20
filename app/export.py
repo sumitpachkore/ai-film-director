@@ -63,7 +63,7 @@ td,th{{border:1px solid #cfd3da;padding:.35rem .5rem;text-align:left;vertical-al
 </style></head><body>
 <h1>{e(p['title'])}</h1>
 <p class="muted">Production pack · {len(scenes)} scenes · {p['script']['pages']} pages · {sum(len(x['shots']) for x in p['plan'])} shots · about {round(total_secs / 60, 1)} minutes of shots · exported {datetime.now().strftime('%d %b %Y')}</p>
-<p class="muted">Look: {e(p['style']['look'])} · aspect ratio {e(p['style']['aspect'])} · {sum(1 for x in p['plan'] if x.get('locked'))} of {len(scenes)} scenes locked</p>"""]
+<p class="muted">Look: {e(p['style']['look'])} · aspect ratio {e(p['style']['aspect'])} · {sum(1 for x in p['plan'] if x.get('locked'))} of {len(scenes)} scenes approved</p>"""]
     if open_issues:
         h.append("<h2>Open continuity notes</h2><ul>")
         for i in open_issues:
@@ -86,7 +86,7 @@ td,th{{border:1px solid #cfd3da;padding:.35rem .5rem;text-align:left;vertical-al
     h.append("</table><h2>Scenes and shots</h2>")
     for sc in scenes:
         pl = plans.get(sc["number"], {"shots": []})
-        h.append(f"<div class='scene'><h3>{sc['number']}. {e(sc['heading'])}{' · locked' if pl.get('locked') else ''}</h3>")
+        h.append(f"<div class='scene'><h3>{sc['number']}. {e(sc['heading'])}{' · approved' if pl.get('locked') else ''}</h3>")
         if pl.get("summary"):
             h.append(f"<p>{e(pl['summary'])}" + (f" <span class='muted'>Mood: {e(pl['mood'])}</span>" if pl.get("mood") else "") + "</p>")
         for sh in pl["shots"]:
