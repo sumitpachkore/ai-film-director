@@ -1,5 +1,7 @@
 # AI Film Director
 
+[![tests](https://github.com/sumitpachkore/ai-film-director/actions/workflows/tests.yml/badge.svg)](https://github.com/sumitpachkore/ai-film-director/actions/workflows/tests.yml)
+
 Turn a screenplay into a production plan you can shoot from, or feed to an image or video generator.
 
 Upload a script and you get:
