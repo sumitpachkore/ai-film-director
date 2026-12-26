@@ -2,6 +2,10 @@
 
 [![tests](https://github.com/sumitpachkore/ai-film-director/actions/workflows/tests.yml/badge.svg)](https://github.com/sumitpachkore/ai-film-director/actions/workflows/tests.yml)
 
+[![Watch the 37-second demo](docs/demo.jpg)](https://black-signal-portfolio.vercel.app/work/ai-film-director-demo.mp4)
+
+**[Watch the 37-second demo](https://black-signal-portfolio.vercel.app/work/ai-film-director-demo.mp4)** (no sound, captions on screen). It turns the sample script into scenes, storyboards and prompts, and flags a raincoat that changes colour. Waiting for the AI is sped up. [Case study](https://black-signal-portfolio.vercel.app/work/ai-film-director)
+
 Turn a screenplay into a production plan you can shoot from, or feed to an image or video generator.
 
 Upload a script and you get:
